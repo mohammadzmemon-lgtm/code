@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fade Jade — The DMV's Premier Basketball Facility — Opening 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -126,8 +127,7 @@
     .hero-title .line { display: block; overflow: hidden; }
     .hero-title .line-inner {
       display: block;
-      transform: translateY(110%);
-      animation: lineReveal 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+      animation: lineReveal 0.75s cubic-bezier(0.16,1,0.3,1) both;
     }
     .hero-title .line:nth-child(1) .line-inner { animation-delay: 0.5s; }
     .hero-title .line:nth-child(2) .line-inner { animation-delay: 0.65s; color: var(--orange); }
@@ -136,7 +136,12 @@
       -webkit-text-stroke: 1px rgba(240,236,230,0.2); color: transparent;
     }
     @keyframes lineReveal {
-      to { transform: translateY(0); }
+      from { transform: translateY(110%); }
+      to   { transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-title .line-inner { animation: none !important; }
+      .hero-eyebrow, .hero-sub, .hero-actions { animation: none !important; opacity: 1 !important; }
     }
     @keyframes slideUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -556,96 +561,6 @@
     }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-    /* ── EDIT MODE ───────────────────────────── */
-    #editToggleBtn {
-      position: fixed; bottom: 28px; right: 28px; z-index: 9000;
-      background: var(--surface); color: var(--text-muted);
-      border: 1px solid var(--border);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 15px; letter-spacing: 2px;
-      padding: 12px 20px;
-      cursor: pointer; display: flex; align-items: center; gap: 8px;
-      transition: all 0.2s;
-      clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }
-    #editToggleBtn:hover {
-      border-color: var(--orange); color: var(--orange);
-      box-shadow: 0 4px 24px rgba(216,90,48,0.25);
-    }
-    #editToggleBtn.active {
-      background: var(--orange); color: #fff;
-      border-color: var(--orange);
-      box-shadow: 0 4px 28px rgba(216,90,48,0.45);
-    }
-    #editToggleBtn .btn-icon { font-size: 14px; }
-
-    #editBanner {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 8999;
-      background: var(--orange);
-      padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap;
-      transform: translateY(-100%);
-      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
-      box-shadow: 0 4px 20px rgba(216,90,48,0.4);
-    }
-    #editBanner.visible { transform: translateY(0); }
-    #editBanner .banner-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 14px; letter-spacing: 3px;
-      color: rgba(0,0,0,0.75);
-      padding: 14px 0;
-    }
-    #editBanner .banner-text span { color: rgba(0,0,0,0.45); }
-    #editBanner .banner-actions { display: flex; gap: 10px; align-items: center; }
-    #saveBtn {
-      background: rgba(0,0,0,0.2); color: #fff;
-      border: 1px solid rgba(0,0,0,0.25);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 14px; letter-spacing: 2px;
-      padding: 8px 20px; cursor: pointer;
-      display: flex; align-items: center; gap: 6px;
-      transition: background 0.2s;
-      clip-path: polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);
-    }
-    #saveBtn:hover { background: rgba(0,0,0,0.35); }
-    #cancelEditBtn {
-      background: transparent; color: rgba(0,0,0,0.5);
-      border: 1px solid rgba(0,0,0,0.15);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 13px; letter-spacing: 2px;
-      padding: 8px 16px; cursor: pointer;
-      transition: all 0.2s;
-      clip-path: polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);
-    }
-    #cancelEditBtn:hover { color: rgba(0,0,0,0.7); border-color: rgba(0,0,0,0.3); }
-
-    /* Editable element highlights */
-    body.edit-active [data-editable] {
-      outline: 1px dashed rgba(216,90,48,0.3);
-      outline-offset: 4px;
-      border-radius: 2px;
-      cursor: text;
-      transition: outline-color 0.2s, background 0.2s;
-    }
-    body.edit-active [data-editable]:hover {
-      outline-color: rgba(216,90,48,0.65);
-      background: rgba(216,90,48,0.04);
-    }
-    body.edit-active [data-editable]:focus {
-      outline: 2px solid var(--orange);
-      outline-offset: 4px;
-      background: rgba(216,90,48,0.06);
-      box-shadow: 0 0 0 4px rgba(216,90,48,0.08);
-    }
-    body.edit-active [data-editable]:focus { caret-color: var(--orange); }
-
-    /* Edit label tooltip */
-    body.edit-active [data-editable] { position: relative; }
-
-    /* Nav push-down when banner visible */
-    body.edit-active nav { top: 46px; }
 
 
     /* ── 3D HERO ──────────────────────────────── */
@@ -787,25 +702,14 @@
     }
   </style>
 </head>
-<body class="">
+<body>
 
-<!-- EDIT MODE BANNER -->
-<div id="editBanner" role="banner" aria-live="polite" class="">
-  <div class="banner-text">✏️ EDIT MODE ACTIVE <span>— Click any highlighted text to edit it</span></div>
-  <div class="banner-actions">
-    <button id="cancelEditBtn">✕ Cancel</button>
-    <button id="saveBtn">💾 Save &amp; Download</button>
-  </div>
-</div>
-
-<!-- EDIT MODE TOGGLE -->
-<button id="editToggleBtn" title="Toggle edit mode" class="active"><span class="btn-icon">✏️</span> Editing…</button>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="confettiCanvas"></canvas>
 
 <!-- NAV -->
-<nav id="mainNav" style="background: rgba(10, 10, 10, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(42, 42, 42, 0.7); box-shadow: rgba(0, 0, 0, 0.5) 0px 4px 30px; top: 46px;">
+<nav id="mainNav">
   <a href="#" class="nav-logo">FADE JADE</a>
   <a href="#waitlist" class="nav-cta">Join Waitlist</a>
 </nav>
@@ -813,24 +717,24 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true" style="transform: perspective(700px) rotateX(20deg) scale(1.15); transform-origin: center bottom;"></div>
-  <div class="hero-court-ring" aria-hidden="true" style="transform: translateY(calc(-50% + 398.3px));"></div>
-  <div class="hero-court-ring" aria-hidden="true" style="transform: translateY(calc(-50% + 796.6px));"></div>
-  <div class="hero-court-ring" aria-hidden="true" style="transform: translateY(calc(-50% + 1513.54px));"></div>
-  <canvas id="heroCanvas" aria-hidden="true" width="790" height="1016" style="opacity: 0; transform: translateY(876.26px);"></canvas>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-court-ring" aria-hidden="true"></div>
+  <div class="hero-court-ring" aria-hidden="true"></div>
+  <div class="hero-court-ring" aria-hidden="true"></div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
   <div class="hero-content">
-    <div class="hero-eyebrow" data-editable="" style="transform: translateY(-1194.9px);">DMV'S NEXT LEVEL</div>
-    <h1 class="hero-title" style="transform: translateY(-2190.65px);">
-      <span class="line"><span class="line-inner" data-editable="">FADE</span></span>
-      <span class="line"><span class="line-inner" data-editable="">JADE</span></span>
-      <span class="line"><span class="line-inner" data-editable="">HOOPS</span></span>
+    <div class="hero-eyebrow" data-editable>DMV'S NEXT LEVEL</div>
+    <h1 class="hero-title">
+      <span class="line"><span class="line-inner" data-editable>FADE</span></span>
+      <span class="line"><span class="line-inner" data-editable>JADE</span></span>
+      <span class="line"><span class="line-inner" data-editable>HOOPS</span></span>
     </h1>
-    <p class="hero-sub" data-editable="" style="transform: translateY(-876.26px);">
+    <p class="hero-sub" data-editable>
       I walked on at <strong>UMD, went pro in France</strong>, took the injuries, and came back home to build the
       <strong>best basketball facility on the East Coast</strong> — right here where I'm from.
     </p>
-    <div class="hero-actions" style="transform: translateY(-557.62px);">
+    <div class="hero-actions">
       <a href="#waitlist" class="btn-primary">Secure Your Spot</a>
       <span class="hero-scroll">Scroll Down</span>
     </div>
@@ -840,67 +744,67 @@
 
 <!-- STATS BAR -->
 <div class="stats-bar">
-  <div class="stat-item fade-in visible" style="transform: translateY(0px);">
+  <div class="stat-item fade-in">
     <span class="stat-number" data-target="12" data-suffix="K">12K</span>
-    <span class="stat-label" data-editable="">Square Feet of Court Space</span>
+    <span class="stat-label" data-editable>Square Feet of Court Space</span>
   </div>
-  <div class="stat-item fade-in visible" style="transition-delay: 0.1s; transform: translateY(0px);">
+  <div class="stat-item fade-in" style="transition-delay:0.1s">
     <span class="stat-number" data-prefix="#" data-target="1">#1</span>
-    <span class="stat-label" data-editable="">East Coast Facility</span>
+    <span class="stat-label" data-editable>East Coast Facility</span>
   </div>
-  <div class="stat-item fade-in visible" style="transition-delay: 0.2s; transform: translateY(0px);">
+  <div class="stat-item fade-in" style="transition-delay:0.2s">
     <span class="stat-number" data-target="10" data-suffix="M+">10M+</span>
-    <span class="stat-label" data-editable="">Views Across All Platforms</span>
+    <span class="stat-label" data-editable>Views Across All Platforms</span>
   </div>
 </div>
 
 <!-- STORY -->
 <section class="story">
-  <div class="story-left fade-in visible" style="transform: translateX(-11px) translateY(0px);">
-    <div class="story-card" style="">
+  <div class="story-left fade-in">
+    <div class="story-card">
       <div class="story-quote-mark" aria-hidden="true">"</div>
-      <p class="story-quote" data-editable="">
+      <p class="story-quote" data-editable>
         I didn't finish my pro career the way I planned. But everything I learned on those courts —
         the grind, the setbacks, the love of the game — I'm putting all of it into this building. For us. For the DMV.
       </p>
       <div class="story-attr">
         <div class="story-attr-line"></div>
-        <span class="story-attr-name" data-editable="">Jade — Founder, Fade Jade</span>
+        <span class="story-attr-name" data-editable>Jade — Founder, Fade Jade</span>
       </div>
     </div>
   </div>
 
-  <div class="story-right fade-in visible" style="transition-delay: 0.15s; transform: translateX(-7px) translateY(0px);">
+  <div class="story-right fade-in" style="transition-delay:0.15s">
     <div class="section-eyebrow">The Story</div>
-    <h2 class="section-title">Built From <span class="accent" data-editable="">The Ground Up</span></h2>
+    <h2 class="section-title">Built From <span class="accent" data-editable>The Ground Up</span></h2>
     <div class="story-body">
-      <p data-editable="">
+      <p data-editable>
         I grew up in the DMV with one goal — make it to the highest level.
         I earned my spot at <strong>University of Maryland</strong> as a walk-on. No scholarship,
         no guarantees. Just me outworking everybody every single day.
       </p>
-      <p data-editable="">
+      <p data-editable>
         After I graduated in 2024, I went pro in <strong>France</strong>. Then injuries hit.
         The career I planned didn't happen the way I wanted — but the hunger never left.
       </p>
-      <p data-editable="">
+      <p data-editable>
         So I came home and decided to <strong>build the facility I never had.</strong>
         12,000 square feet. Real floors. Pro-grade training. Everything I wish existed when I was coming up —
         built right here for the next generation of DMV hoopers.
       </p>
     </div>
     <div class="story-chips">
-      <span class="chip" data-editable="">UMD Walk-On</span>
-      <span class="chip" data-editable="">Pro Ball France</span>
-      <span class="chip" data-editable="">DMV Native</span>
-      <span class="chip" data-editable="">Class of 2024</span>
+      <span class="chip" data-editable>UMD Walk-On</span>
+      <span class="chip" data-editable>Pro Ball France</span>
+      <span class="chip" data-editable>DMV Native</span>
+      <span class="chip" data-editable>Class of 2024</span>
     </div>
   </div>
 </section>
 
 <!-- SCROLL STRIP 2 — moves RIGHT as you scroll -->
 <div class="scroll-strip reverse" id="strip2" aria-hidden="true">
-  <div class="scroll-strip-inner" id="stripTrack2" style="transform: translateX(2389.8px);">
+  <div class="scroll-strip-inner" id="stripTrack2">
     <span>THE GRIND</span><span class="sep">·</span><span>OPENING 2026</span><span class="sep">·</span><span>WALK-ON MENTALITY</span><span class="sep">·</span><span>BUILT DIFFERENT</span><span class="sep">·</span><span>DC · MD · VA</span><span class="sep">·</span><span>FOR THE HOOPERS</span><span class="sep">·</span><span>JADE'S HOUSE</span><span class="sep">·</span>
     <span>THE GRIND</span><span class="sep">·</span><span>OPENING 2026</span><span class="sep">·</span><span>WALK-ON MENTALITY</span><span class="sep">·</span><span>BUILT DIFFERENT</span><span class="sep">·</span><span>DC · MD · VA</span><span class="sep">·</span><span>FOR THE HOOPERS</span><span class="sep">·</span><span>JADE'S HOUSE</span><span class="sep">·</span>
   </div>
@@ -909,92 +813,92 @@
 <!-- FACILITY -->
 <section class="facility">
   <div class="facility-inner">
-    <div class="facility-header fade-in visible" style="transform: translateY(0px);">
+    <div class="facility-header fade-in">
       <div class="section-eyebrow">What's Inside</div>
-      <h2 class="section-title">Everything <span class="accent" data-editable="">I Wish I Had Coming Up</span></h2>
+      <h2 class="section-title">Everything <span class="accent" data-editable>I Wish I Had Coming Up</span></h2>
     </div>
     <div class="facility-grid">
-      <div class="facility-card fade-in visible" style="transform: translateY(-2.97264px);">
+      <div class="facility-card fade-in">
         <span class="facility-icon">🏀</span>
-        <h3 class="facility-card-title" data-editable="">Full Courts</h3>
-        <p class="facility-card-desc" data-editable="">
+        <h3 class="facility-card-title" data-editable>Full Courts</h3>
+        <p class="facility-card-desc" data-editable>
           Multiple full-length hardwood courts built to professional specs.
           I designed these to feel like the gyms I trained in overseas — nothing less.
         </p>
-        <span class="facility-tag" data-editable="">12,000 sq ft</span>
+        <span class="facility-tag" data-editable>12,000 sq ft</span>
       </div>
-      <div class="facility-card fade-in visible" style="transition-delay: 0.08s; transform: translateY(-2.534px);">
+      <div class="facility-card fade-in" style="transition-delay:0.08s">
         <span class="facility-icon">🎯</span>
-        <h3 class="facility-card-title" data-editable="">Skill Development</h3>
-        <p class="facility-card-desc" data-editable="">
+        <h3 class="facility-card-title" data-editable>Skill Development</h3>
+        <p class="facility-card-desc" data-editable>
           Dedicated shooting zones, ball-handling lanes, and footwork pads — the same setups
           I worked through at the pro level, now available right here at home.
         </p>
-        <span class="facility-tag" data-editable="">Pro-Grade Setup</span>
+        <span class="facility-tag" data-editable>Pro-Grade Setup</span>
       </div>
-      <div class="facility-card fade-in visible" style="transition-delay: 0.16s; transform: translateY(-0.903577px);">
+      <div class="facility-card fade-in" style="transition-delay:0.16s">
         <span class="facility-icon">💪</span>
-        <h3 class="facility-card-title" data-editable="">Athletic Training</h3>
-        <p class="facility-card-desc" data-editable="">
-          Sport-specific S&amp;C space. Plyometrics, speed work, and injury prevention —
+        <h3 class="facility-card-title" data-editable>Athletic Training</h3>
+        <p class="facility-card-desc" data-editable>
+          Sport-specific S&C space. Plyometrics, speed work, and injury prevention —
           I learned the hard way how important this is. I'm not letting anyone else skip it.
         </p>
-        <span class="facility-tag" data-editable="">Full S&amp;C Zone</span>
+        <span class="facility-tag" data-editable>Full S&C Zone</span>
       </div>
-      <div class="facility-card fade-in visible" style="transition-delay: 0.24s; transform: translateY(1.15181px);">
+      <div class="facility-card fade-in" style="transition-delay:0.24s">
         <span class="facility-icon">📹</span>
-        <h3 class="facility-card-title" data-editable="">Film &amp; Analysis</h3>
-        <p class="facility-card-desc" data-editable="">
+        <h3 class="facility-card-title" data-editable>Film & Analysis</h3>
+        <p class="facility-card-desc" data-editable>
           Video breakdowns, player reviews, and in-session recording.
           Film changed my game at UMD. I want every player here to have that same edge.
         </p>
-        <span class="facility-tag" data-editable="">Full Film Room</span>
+        <span class="facility-tag" data-editable>Full Film Room</span>
       </div>
-      <div class="facility-card fade-in visible" style="transition-delay: 0.32s; transform: translateY(2.66549px); --mx: 499.6967353820801px; --my: 253.6566162109375px;">
+      <div class="facility-card fade-in" style="transition-delay:0.32s">
         <span class="facility-icon">🏆</span>
-        <h3 class="facility-card-title" data-editable="">Leagues &amp; Runs</h3>
-        <p class="facility-card-desc" data-editable="">
+        <h3 class="facility-card-title" data-editable>Leagues & Runs</h3>
+        <p class="facility-card-desc" data-editable>
           Competitive pickup runs, organized leagues, and open gym.
           I'm building the culture I always wanted to be part of — this is a place for serious players only.
         </p>
-        <span class="facility-tag" data-editable="">All Levels</span>
+        <span class="facility-tag" data-editable>All Levels</span>
       </div>
-      <div class="facility-card fade-in visible" style="transition-delay: 0.4s; transform: perspective(700px) rotateX(-0.0843878deg) rotateY(-0.056381deg) translateZ(0px) scale(1); --mx: 308.52705574035645px; --my: 168.4962158203125px;">
+      <div class="facility-card fade-in" style="transition-delay:0.4s">
         <span class="facility-icon">🧠</span>
-        <h3 class="facility-card-title" data-editable="">Coaching &amp; Mentorship</h3>
-        <p class="facility-card-desc" data-editable="">
+        <h3 class="facility-card-title" data-editable>Coaching & Mentorship</h3>
+        <p class="facility-card-desc" data-editable>
           I will be on the floor. Not just as the owner — as a coach who's been through it.
           This isn't just a gym. It's a program, and I'm in it with you.
         </p>
-        <span class="facility-tag" data-editable="">Founder-Led</span>
+        <span class="facility-tag" data-editable>Founder-Led</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- WAITLIST -->
-<section class="waitlist" id="waitlist" style="transform: translateY(1.45926px);">
+<section class="waitlist" id="waitlist">
   <div class="section-eyebrow">Limited Spots</div>
-  <h2 class="section-title">Get In <span class="accent" data-editable="">Early</span></h2>
-  <p class="waitlist-sub" data-editable="">
+  <h2 class="section-title">Get In <span class="accent" data-editable>Early</span></h2>
+  <p class="waitlist-sub" data-editable>
     I'm opening the doors soon. If you're on this waitlist, you get in first —
     priority access to runs, founding member pricing, and first pick of memberships before anyone else.
   </p>
 
-  <form class="waitlist-form" id="waitlistForm" novalidate="">
+  <form class="waitlist-form" id="waitlistForm" novalidate>
     <div class="form-row">
       <div class="form-group">
         <label for="firstName">First Name</label>
-        <input type="text" id="firstName" name="firstName" placeholder="First name" autocomplete="given-name" required="">
+        <input type="text" id="firstName" name="firstName" placeholder="First name" autocomplete="given-name" required />
       </div>
       <div class="form-group">
         <label for="lastName">Last Name</label>
-        <input type="text" id="lastName" name="lastName" placeholder="Last name" autocomplete="family-name" required="">
+        <input type="text" id="lastName" name="lastName" placeholder="Last name" autocomplete="family-name" required />
       </div>
     </div>
     <div class="form-group">
       <label for="email">Email Address</label>
-      <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required="">
+      <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
     </div>
     <button type="submit" class="form-submit" id="submitBtn">Join the Waitlist</button>
     <p class="form-note">No spam. Just updates on when the doors open.</p>
@@ -1014,15 +918,15 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="logo" data-editable="">Fade Jade</div>
-        <div class="tagline" data-editable="">My gym. Your future. DMV's court.</div>
+        <div class="logo" data-editable>Fade Jade</div>
+        <div class="tagline" data-editable>My gym. Your future. DMV's court.</div>
       </div>
       <div class="footer-right">
         <a href="https://instagram.com/fadejade_" target="_blank" rel="noopener noreferrer" class="instagram-link">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <circle cx="12" cy="12" r="4"></circle>
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
           </svg>
           @fadejade_
         </a>
@@ -1030,7 +934,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 <span>Fade Jade</span>. All rights reserved.</p>
+      <p class="footer-copy">&copy; 2026 <span>Fade Jade</span>. All rights reserved.</p>
       <span class="footer-dmv">DMV BUILT</span>
     </div>
   </div>
@@ -1422,7 +1326,12 @@
     resize(); loop();
   });
 
-  resize(); loop();
+  // Defer init until layout is settled (fixes zero-size canvas on hosted deploys)
+  if (canvas.offsetWidth > 0) {
+    resize(); loop();
+  } else {
+    window.addEventListener('load', () => { resize(); loop(); }, { once: true });
+  }
 })();
 
 
@@ -1786,98 +1695,6 @@ const fadeObs = new IntersectionObserver(
 document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
 
 
-/* ═══════════════════════════════════════════════════════
-   EDIT MODE
-═══════════════════════════════════════════════════════ */
-(function() {
-  const toggleBtn   = document.getElementById('editToggleBtn');
-  const banner      = document.getElementById('editBanner');
-  const saveBtn     = document.getElementById('saveBtn');
-  const cancelBtn   = document.getElementById('cancelEditBtn');
-  const editables   = document.querySelectorAll('[data-editable]');
-  let active = false;
-
-  function enterEditMode() {
-    active = true;
-    document.body.classList.add('edit-active');
-    editables.forEach(el => {
-      el.setAttribute('contenteditable', 'true');
-      el.setAttribute('spellcheck', 'false');
-    });
-    banner.classList.add('visible');
-    toggleBtn.classList.add('active');
-    toggleBtn.innerHTML = '<span class="btn-icon">✏️</span> Editing…';
-    // Push hero canvas down so banner doesn't overlap
-    document.querySelector('nav').style.top = '46px';
-  }
-
-  function exitEditMode() {
-    active = false;
-    document.body.classList.remove('edit-active');
-    editables.forEach(el => {
-      el.removeAttribute('contenteditable');
-      el.removeAttribute('spellcheck');
-    });
-    banner.classList.remove('visible');
-    toggleBtn.classList.remove('active');
-    toggleBtn.innerHTML = '<span class="btn-icon">✏️</span> Edit Page';
-    document.querySelector('nav').style.top = '0';
-  }
-
-  function saveAndDownload() {
-    // Build a clean version of the current DOM
-    // We temporarily exit edit mode on the real DOM, snapshot HTML, then restore
-    const wasActive = active;
-
-    // Turn off contenteditable on all elements
-    editables.forEach(el => el.removeAttribute('contenteditable'));
-    document.body.classList.remove('edit-active');
-    banner.classList.remove('visible');
-
-    // Get full page HTML
-    const rawHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-    // Restore edit mode UI state
-    editables.forEach(el => el.setAttribute('contenteditable', 'true'));
-    document.body.classList.add('edit-active');
-    banner.classList.add('visible');
-
-    // Strip edit-mode-specific runtime state from the saved string
-    // (the CSS and HTML for edit mode stays — it'll just be inactive on load)
-    const cleanHTML = rawHTML
-      .replace(//g, '')
-      .replace(//g, '')
-      .replace(/class="([^"]*)\bedit-active\b([^"]*)"/g, 'class="$1$2"')
-      .replace(/style="margin-top:64px;"/g, 'style="margin-top:64px;"');
-
-    const blob = new Blob([cleanHTML], { type: 'text/html;charset=utf-8' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url; a.download = 'index.html';
-    document.body.appendChild(a); a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    // Flash save button to confirm
-    saveBtn.textContent = '✅ Saved!';
-    setTimeout(() => { saveBtn.innerHTML = '💾 Save &amp; Download'; }, 2000);
-  }
-
-  toggleBtn.addEventListener('click', () => active ? exitEditMode() : enterEditMode());
-  cancelBtn.addEventListener('click', exitEditMode);
-  saveBtn.addEventListener('click', saveAndDownload);
-
-  // Prevent Enter from creating <div> blocks — just add a line break
-  document.addEventListener('keydown', e => {
-    if (!active) return;
-    if (e.key === 'Enter' && document.activeElement.hasAttribute('contenteditable')) {
-      e.preventDefault();
-      document.execCommand('insertLineBreak');
-    }
-    // Escape to exit edit mode
-    if (e.key === 'Escape') exitEditMode();
-  });
-})();
 
 
 /* ═══════════════════════════════════════════════════════
@@ -1898,6 +1715,5 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 </script>
-
-
-</body></html>
+</body>
+</html>
